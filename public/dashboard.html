@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Firebase Hosting</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+  <script type="module" src="script.js"></script>
+
+
+  <style media="screen">
+    body {
+      font-family: 'Arial', sans-serif;
+      color: rgba(0, 0, 0, 0.87);
+      margin: 0;
+      padding: 0;
+      background: #fff;
+    }
+
+    /* Other CSS styles */
+    #header {
+      background-color: #abd0fd;
+      /* Light grey background */
+      padding: 10px;
+      text-align: right;
+      /* Aligns the profile icon to the right */
+    }
+
+    #profileIcon {
+      display: inline-block;
+      position: relative;
+      /* Allows absolute positioning of the logout menu within the icon */
+      cursor: pointer;
+      /* Changes the cursor to indicate clickable area */
+    }
+
+    #logoutMenu {
+      display: none;
+      /* Initially hidden */
+      position: absolute;
+      right: 0;
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 5px;
+    }
+
+
+
+    #addFieldContainer {
+      border-bottom: 1px solid #ccc;
+      /* A line to separate the add field area from the rest */
+      padding-bottom: 10px;
+      /* Spacing below the add field area */
+      margin-bottom: 20px;
+      /* Spacing between the add field area and the rest of the document fields */
+      display: none;
+    }
+
+
+    #addressBar {
+      background: #fff;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      white-space: nowrap;
+    }
+
+    #addressBar p {
+      white-space: normal;
+      /* Prevent text from overflow on different screen*/
+    }
+
+
+    #firestorePath {
+      padding: 10px;
+      margin-right: 10px;
+      width: calc(100% - 160px);
+      /* Adjust width as needed */
+      box-sizing: border-box;
+    }
+
+    #queryButton {
+      padding: 10px 20px;
+      background-color: orange;
+      border: none;
+      cursor: pointer;
+    }
+
+    #goButton {
+      padding: 10px 18px;
+      background-color: #4285F4;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #inputFieldContainer {
+      margin-top: 25px;
+      /* Optional: Add some top margin */
+      white-space: normal;
+      /*stop overflow on smaller screen sizes*/
+    }
+
+    #collectionQueryFieldName,
+    #collectionQueryFieldValue {
+      width: 150px;
+      height: 30px;
+      /* Adjust height as needed */
+      border: 2px solid black;
+      /* Adjust border properties as needed */
+      padding: 5px;
+      /* Add padding to improve appearance */
+    }
+
+    #firestoreContent {
+      background-color: #fff;
+      /* Light grey background */
+      border: 1px solid #ccc;
+      /* Grey border */
+      border-radius: 5px;
+      /* Rounded corners */
+      padding: 20px;
+      /* Padding inside the div */
+      font-family: sans-serif;
+      font-size: 16px;
+      margin: 20px;
+      /* Margin above and below the div */
+      min-height: 299px;
+      /* Minimum height */
+      max-height: 300px;
+      /* Maximum height */
+      /* Minimum height */
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      /* Optional: adds shadow for depth */
+      overflow-y: auto;
+      /* Enables vertical scrolling */
+      color: #333;
+      /* Text color */
+
+
+      position: relative;
+
+
+    }
+
+    /* apply css to the div and button inside firestoreContent */
+    #messageCreateFirebaseDocument {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -150%);
+      /* Adjust vertical position as needed */
+      font-size: 16px;
+      /* Adjust font size as needed */
+      color: #958d8d;
+      /* Adjust text color as needed */
+      text-align: center;
+      /* Center-align the text */
+      font-weight: lighter;
+      white-space: nowrap;
+      /* Prevent text from breaking into a new line */
+    }
+
+    #messageCreateFirebaseCollection {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -150%);
+      /* Adjust vertical position as needed */
+      font-size: 16px;
+      /* Adjust font size as needed */
+      color: #958d8d;
+      /* Adjust text color as needed */
+      text-align: center;
+      /* Center-align the text */
+      font-weight: lighter;
+      white-space: nowrap;
+      /* Prevent text from breaking into a new line */
+    }
+
+    #createFirebaseDocument {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    #createFirebaseCollection {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* New style ends here */
+
+    button {
+      padding: 10px;
+      margin: 5px;
+      background-color: #4285F4;
+      color: white;
+      border: none;
+      cursor: pointer;
+
+      /* Apply rounded edges and increase size for all buttons */
+      border-radius: 5px;
+      /* Adjust the radius as needed */
+      padding: 15px 30px;
+      /* Adjust padding for height and width */
+      font-size: 16px;
+      /* Adjust font size as needed */
+    }
+
+    button:disabled {
+      background-color: #ccc;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      margin: 5px;
+      width: calc(100% - 22px);
+      /* Adjust width as needed */
+      box-sizing: border-box;
+    }
+
+    textarea {
+      width: calc(100% - 22px);
+      /* Adjust width as needed */
+      height: 300px;
+      padding: 10px;
+      box-sizing: border-box;
+      margin: 5px;
+    }
+
+    #deleteFirebaseDocument {
+      background-color: red;
+      margin-left: auto;
+      /* This will push the button to the right */
+      margin-right: 20px;
+      /* Adjusts the right margin for alignment with the div */
+    }
+
+
+
+
+    /*///////////////////////////////FIRESTORE CONTENT////////////////////////////////////////////////////*/
+
+    /* text color of collection's document titles */
+    #firestoreContent p {
+      color: rgba(159, 51, 255, 1);
+      font-weight: bold;
+    }
+
+
+    #buttonsForFirestore {
+      display: flex;
+      /* Display buttons in a row */
+      white-space: nowrap;
+      /* Prevent button wrapping */
+      overflow-x: auto;
+      /* Enable horizontal scrolling if needed */
+      margin-left: 16px;
+      margin-right: 9px;
+    }
+
+    #buttonsForFirestore button {
+      /* Optional: Adjust button appearance */
+      margin-right: 10px;
+      /* Add spacing between buttons */
+      border: none;
+      /* Remove default borders */
+      padding: 10px 20px;
+      /* Add padding for better clickability */
+      cursor: pointer;
+      /* Indicate interactivity */
+    }
+
+    #alert-message {
+      position: fixed;
+      top: 0px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #c6ebf8;
+      /* Changed to lightblue */
+      color: black;
+      padding: 30px 30px;
+      /* Increased padding for wider box */
+      border-radius: 10px;
+      opacity: 0;
+      z-index: 999;
+
+      /* Added box-shadow property for the subtle shadow */
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: opacity 0s ease-in-out;
+    }
+
+    #alert-message.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="alert-message"></div>
+  <div id="header">
+    <div id="profileIcon">
+      <i class="fas fa-user-circle" style="font-size:24px;"></i>
+      <div id="logoutMenu" style="display:none;">
+        <button id="logoutButton">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Address Bar for inputting Firestore path -->
+  <div id="addressBar">
+    <p>Enter the PATH to the Firestore Document or Collection you wish to view. <br>For example:
+      <code>users/name@gmail.com</code>
+    </p>
+    <input type="text" id="firestorePath" placeholder="Enter the Firestore path">
+    <button id="queryButton">Query</button>
+    <button id="goButton">Go</button>
+
+    <!-- Dynamic input field Area  for Query button-->
+    <div id="inputFieldContainer">
+      <strong>Only load documents, with Field: </strong><input type="text" id="collectionQueryFieldName">
+      <strong>That have Value: </strong><input type="text" id="collectionQueryFieldValue">
+    </div>
+  </div>
+
+  <!-- Unified Firestore Content Area -->
+  <div id="firestoreContent">
+    <!-- Content for Firestore document or collection will be dynamically inserted here -->
+
+    <!-- Message above the button if document doesn't exists. -->
+    <div id="messageCreateFirebaseDocument">This document does not exist, would you like to create it?</div>
+    <button id="createFirebaseDocument">+Create this Document</button>
+
+    <!-- JSON input area for creating the document -->
+    <div id="jsonInputArea">
+      <textarea id="jsonInputA" placeholder="Enter JSON data for the new document"></textarea>
+    </div>
+
+    <div id="messageCreateFirebaseCollection">This collection does not exist or is empty, would you like to create it?
+    </div>
+    <button id="createFirebaseCollection">+Create new Collection</button>
+
+
+  </div>
+
+
+
+  <!-- Dynamic Action Buttons Area -->
+  <div id="dynamicFirestoreButtons">
+    <!-- Action buttons like 'Add Field', 'Count Documents' will be dynamically inserted here -->
+  </div>
+
+  <!-- Action Buttons for Document or Collection of Firestore -->
+  <!-- We hide this buttons, and let Javascript control their visibility -->
+  <div id="buttonsForFirestore">
+    <button id="createNewDoc">Create this New Doc</button>
+    <button id="saveChanges">Save Changes</button>
+    <button id="copyDoc">Copy Document as JSON</button>
+    <button id="pasteDoc">Paste JSON to document</button>
+    <button id="countDocs">Count Collection's Documents</button>
+    <button id="deleteFirebaseDocument">Delete Document</button>
+  </div>
+
+  <!-- Hidden input for pasting JSON -->
+  <input type="hidden" id="jsonInput">
+
+</body>
+
+</html>
